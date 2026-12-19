@@ -103,7 +103,7 @@ fn putWithCustomHeader(allocator: Allocator, easy: *Easy) !void {
 
     try easy.setUrl("https://edgebin.liujiacai.net/anything/zig-curl");
     try easy.setHeaders(headers);
-    try easy.setMethod(.PUT);
+    try easy.setMethod(Easy.Method.PUT.asString());
     try easy.setVerbose(true);
     try easy.setPostFields(body);
 
@@ -164,7 +164,7 @@ fn postMultiPart(allocator: Allocator, easy: *Easy) !void {
     defer multi_part.deinit();
 
     try easy.setUrl("https://edgebin.liujiacai.net/anything/mp");
-    try easy.setMethod(.PUT);
+    try easy.setMethod(Easy.Method.PUT.asString());
     try easy.setMultiPart(multi_part);
     try easy.setVerbose(true);
 

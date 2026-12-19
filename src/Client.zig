@@ -1528,7 +1528,7 @@ pub const RequestBuilder = struct {
         const easy = stream.easy;
 
         try easy.setUrl(self.url);
-        try easy.setMethod(self.method);
+        try easy.setMethod(self.method.asString());
         if (self.method == .HEAD) {
             try checkCode(
                 c.curl_easy_setopt(easy.handle, c.CURLOPT_NOBODY, @as(c_long, 1)),

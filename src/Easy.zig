@@ -45,7 +45,7 @@ pub const Method = enum {
     PATCH,
     DELETE,
 
-    fn asString(self: Method) [:0]const u8 {
+    pub fn asString(self: Method) [:0]const u8 {
         return @tagName(self);
     }
 };
@@ -276,8 +276,8 @@ pub fn setMaxRedirects(self: *Self, redirects: u32) !void {
     );
 }
 
-pub fn setMethod(self: *Self, method: Method) !void {
-    try checkCode(c.curl_easy_setopt(self.handle, c.CURLOPT_CUSTOMREQUEST, method.asString().ptr), &self.diagnostics);
+pub fn setMethod(self: *Self, method: [:0]const u8) !void {
+    try checkCode(c.curl_easy_setopt(self.handle, c.CURLOPT_CUSTOMREQUEST, method.ptr), &self.diagnostics);
 }
 
 pub fn setVerbose(self: *Self, verbose: bool) !void {
@@ -464,7 +464,7 @@ pub fn fetch(
     options: FetchOptions,
 ) !Response {
     try self.setUrl(url);
-    try self.setMethod(options.method);
+    try self.setMethod(options.method.asString());
     if (options.body) |body| {
         try self.setPostFields(body);
     }
